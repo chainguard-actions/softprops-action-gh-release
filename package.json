@@ -1,0 +1,42 @@
+{
+  "name": "action-gh-release",
+  "version": "3.1.0",
+  "private": true,
+  "description": "GitHub Action for creating GitHub Releases",
+  "main": "lib/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build-debug": "node scripts/build.mjs --debug",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest --coverage",
+    "fmt": "prettier --write \"src/**/*.ts\" \"__tests__/**/*.ts\"",
+    "fmtcheck": "prettier --check \"src/**/*.ts\" \"__tests__/**/*.ts\"",
+    "updatetag": "node scripts/update-tag.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/softprops/action-gh-release.git"
+  },
+  "keywords": [
+    "actions"
+  ],
+  "author": "softprops",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "glob": "^15.0.0",
+    "mime-types": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^24",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "prettier": "3.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  }
+}
