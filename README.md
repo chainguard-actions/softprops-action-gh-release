@@ -21,6 +21,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v3.0.4 | [`v3.0.4`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.4) | [`8a0cd65`](https://github.com/softprops/action-gh-release/commit/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.4/HARDENING.md) |
 | v3.0.5 | [`v3.0.5`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.5) | [`88b7839`](https://github.com/softprops/action-gh-release/commit/88b783939ccdbabad21b9a37510aed7fad5f2e60) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.5/HARDENING.md) |
 | v3.0.6 | [`v3.0.6`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.6) | [`76df9a0`](https://github.com/softprops/action-gh-release/commit/76df9a0d4636bcedaa4271df5a97749b18adabf5) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.6/HARDENING.md) |
+| v3.1.0 | [`v3.1.0`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.1.0) | [`b8fc24e`](https://github.com/softprops/action-gh-release/commit/b8fc24e13ab96efed5a0dd7ec0e96411a26065e3) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.1.0/HARDENING.md) |
 
 ## Privacy
 
