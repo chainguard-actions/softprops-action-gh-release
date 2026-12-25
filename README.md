@@ -1,27 +1,438 @@
-# softprops/action-gh-release
+<div align="center">
+  📦 :octocat:
+</div>
+<h1 align="center">
+  action gh-release
+</h1>
 
-Github Action for creating Github Releases
+<p align="center">
+   A GitHub Action for creating GitHub Releases on Linux, Windows, and macOS virtual environments
+</p>
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/softprops/action-gh-release](https://github.com/softprops/action-gh-release).
+<div align="center">
+  <img src="demo.png"/>
+</div>
 
-## Versions
+<div align="center">
+  <a href="https://github.com/softprops/action-gh-release/actions">
+		<img src="https://github.com/softprops/action-gh-release/actions/workflows/main.yml/badge.svg"/>
+	</a>
+</div>
 
-| Version | Tag | Upstream commit | Hardening report |
-|---------|-----|-----------------|------------------|
-| v0.1.15 | [`v0.1.15`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v0.1.15) | [`de2c0eb`](https://github.com/softprops/action-gh-release/commit/de2c0eb89ae2a093876385947365aca7b0e5f844) | — |
-| v2.3.2 | [`v2.3.2`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v2.3.2) | [`72f2c25`](https://github.com/softprops/action-gh-release/commit/72f2c25fcb47643c292f7107632f7a47c1df5cd8) | — |
-| v2.4.1 | [`v2.4.1`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v2.4.1) | [`6da8fa9`](https://github.com/softprops/action-gh-release/commit/6da8fa9354ddfdc4aeace5fc48d7f679b5214090) | — |
-| v2.5.0 | [`v2.5.0`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v2.5.0) | [`a06a81a`](https://github.com/softprops/action-gh-release/commit/a06a81a03ee405af7f2048a818ed3f03bbf83c7b) | — |
-| v2.6.1 | [`v2.6.1`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v2.6.1) | [`153bb8e`](https://github.com/softprops/action-gh-release/commit/153bb8e04406b158c6c84fc1615b65b24149a1fe) | — |
-| v2.6.2 | [`v2.6.2`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v2.6.2) | [`3bb1273`](https://github.com/softprops/action-gh-release/commit/3bb12739c298aeb8a4eeaf626c5b8d85266b0e65) | — |
-| v3.0.0 | [`v3.0.0`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.0) | [`b430933`](https://github.com/softprops/action-gh-release/commit/b4309332981a82ec1c5618f44dd2e27cc8bfbfda) | — |
-| v3.0.1 | [`v3.0.1`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.1) | [`718ea10`](https://github.com/softprops/action-gh-release/commit/718ea10b132b3b2eba29c1007bb80653f286566b) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.1/HARDENING.md) |
-| v3.0.2 | [`v3.0.2`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.2) | [`3d0d988`](https://github.com/softprops/action-gh-release/commit/3d0d9888cb7fd7b750713d6e236d1fcb99157228) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.2/HARDENING.md) |
-| v3.0.3 | [`v3.0.3`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.3) | [`efb3536`](https://github.com/softprops/action-gh-release/commit/efb35369e0ad2afab669f228072c1b0d510eae64) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.3/HARDENING.md) |
-| v3.0.4 | [`v3.0.4`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.4) | [`8a0cd65`](https://github.com/softprops/action-gh-release/commit/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.4/HARDENING.md) |
-| v3.0.5 | [`v3.0.5`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.5) | [`88b7839`](https://github.com/softprops/action-gh-release/commit/88b783939ccdbabad21b9a37510aed7fad5f2e60) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.5/HARDENING.md) |
-| v3.0.6 | [`v3.0.6`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.0.6) | [`76df9a0`](https://github.com/softprops/action-gh-release/commit/76df9a0d4636bcedaa4271df5a97749b18adabf5) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.0.6/HARDENING.md) |
-| v3.1.0 | [`v3.1.0`](https://github.com/chainguard-actions/softprops-action-gh-release/tree/v3.1.0) | [`b8fc24e`](https://github.com/softprops/action-gh-release/commit/b8fc24e13ab96efed5a0dd7ec0e96411a26065e3) | [`HARDENING.md`](https://github.com/chainguard-actions/softprops-action-gh-release/blob/v3.1.0/HARDENING.md) |
+<br />
+
+- [🤸 Usage](#-usage)
+  - [🚥 Limit releases to pushes to tags](#-limit-releases-to-pushes-to-tags)
+  - [⬆️ Uploading release assets](#️-uploading-release-assets)
+  - [📝 External release notes](#-external-release-notes)
+  - [💅 Customizing](#-customizing)
+    - [inputs](#inputs)
+    - [outputs](#outputs)
+    - [environment variables](#environment-variables)
+  - [Permissions](#permissions)
+
+## 🤸 Usage
+
+### 🚥 Limit releases to pushes to tags
+
+Typically usage of this action involves adding a step to a build that
+is gated pushes to git tags. You may find `step.if` field helpful in accomplishing this
+as it maximizes the reuse value of your workflow for non-tag pushes.
+
+`v2.6.2` is the final `v2` release and is no longer maintained or supported. It
+uses the [Node 20 runtime deprecated by GitHub Actions](https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/).
+Upgrade to `v3`, which runs on Node 24. If a problem still reproduces on the
+latest `v3`, open a new issue with the exact action ref, workflow run URL,
+runner, and relevant logs.
+
+Below is a simple example of `step.if` tag gating
+
+```yaml
+name: Main
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+```
+
+You can also use push config tag filter
+
+```yaml
+name: Main
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Release
+        uses: softprops/action-gh-release@v3
+```
+
+### ⬆️ Uploading release assets
+
+You can configure a number of options for your
+GitHub release and all are optional.
+
+A common case for GitHub releases is to upload your binary after its been validated and packaged.
+Use the `with.files` input to declare a newline-delimited list of glob expressions matching the files
+you wish to upload to GitHub releases. If you'd like you can just list the files by name directly.
+If a tag already has a GitHub release, the existing release will be updated with the release assets.
+
+Below is an example of uploading a single asset named `Release.txt`
+
+```yaml
+name: Main
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Build
+        run: echo ${{ github.sha }} > Release.txt
+      - name: Test
+        run: cat Release.txt
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          files: Release.txt
+```
+
+Below is an example of uploading more than one asset with a GitHub release
+
+```yaml
+name: Main
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Build
+        run: echo ${{ github.sha }} > Release.txt
+      - name: Test
+        run: cat Release.txt
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          files: |
+            Release.txt
+            LICENSE
+```
+
+> **⚠️ Note:** Notice the `|` in the yaml syntax above ☝️. That lets you effectively declare a multi-line yaml string. You can learn more about multi-line yaml syntax [here](https://yaml-multiline.info)
+
+> **⚠️ Note for Windows:** Both `\` and `/` path separators are accepted in `files` globs. A backslash is always a separator there, so it cannot escape a character. To match a literal `[`, `*` or `?`, put it in brackets: `[[]1].zip` matches `[1].zip` on every platform.
+
+**Use one publisher per release.** Matrix builds can run in parallel: give their artifacts distinct filenames, then collect them in one publish job that `needs` the builds. GitHub's [asset API](https://docs.github.com/en/rest/releases/assets#upload-a-release-asset) does not replace file contents atomically. With `overwrite_files: true`, replacement deletes the old asset before uploading the new one. Competing writers can fail or leave no asset, even if one job reports success. Identical contents do not make concurrent uploads safe.
+
+If multiple tag-triggered workflow runs in the same repository can publish the same tag, use the same job-level group in **every** publisher:
+
+```yaml
+concurrency:
+  group: publish-release-${{ github.ref }}
+  cancel-in-progress: false
+```
+
+Key the group on the actual target repository and tag if they differ from the triggering ref. Concurrency groups do not coordinate across repositories or guarantee FIFO order. `preserve_order` orders uploads only within one invocation; `overwrite_files: false` skips a file already seen but is not a lock.
+
+If your release assets are generated under a subdirectory, set `working_directory`
+and keep the `files` patterns relative to that directory.
+
+```yaml
+- name: Release
+  uses: softprops/action-gh-release@v3
+  if: github.ref_type == 'tag'
+  with:
+    working_directory: dist
+    files: |
+      Release.txt
+      checksums/*.txt
+```
+
+### 📝 External release notes
+
+Many systems exist that can help generate release notes for you. This action supports
+loading release notes from a path in your repository's build to allow for the flexibility
+of using any changelog generator for your releases, including a human 👩‍💻
+
+```yaml
+name: Main
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Generate Changelog
+        run: echo "# Good things have arrived" > ${{ github.workspace }}-CHANGELOG.txt
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          body_path: ${{ github.workspace }}-CHANGELOG.txt
+          repository: my_gh_org/my_gh_repo
+          # note you'll typically need to create a personal access token
+          # with permissions to create releases in the other repo.
+          # Pass it here. A GITHUB_TOKEN environment variable is not used.
+          token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}
+```
+
+When you use GitHub's built-in `generate_release_notes` support, you can optionally
+pin the comparison base explicitly with `previous_tag`. This is useful when the default
+comparison range does not match the release series you want to publish.
+
+```yaml
+- name: Release
+  uses: softprops/action-gh-release@v3
+  with:
+    tag_name: stage-2026-03-15
+    target_commitish: ${{ github.sha }}
+    previous_tag: prod-2026-03-01
+    generate_release_notes: true
+```
+
+On reruns, `generate_release_notes: true` replaces the existing release body with
+fresh notes unless `append_body: true` is set. To keep a manual introduction,
+supply it via `body` or `body_path` on each run.
+
+### 💅 Customizing
+
+#### inputs
+
+The following are optional as `step.with` keys
+
+| Name                       | Type    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `body`                     | String  | Text communicating notable changes in this release                                                                                                                                                                                                                                                                                                                                                                                              |
+| `body_path`                | String  | Path to load text communicating notable changes in this release                                                                                                                                                                                                                                                                                                                                                                                 |
+| `draft`                    | Boolean | Keep the release as a draft. Defaults to false. When reusing an existing draft release, set this to true to keep it draft; omit it to publish after upload.                                                                                                                                                                                                                                                                                 |
+| `prerelease`               | Boolean | Indicator of whether or not is a prerelease                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `preserve_order`           | Boolean | Upload assets sequentially in the provided order. This controls the action's upload behavior, but it does not control the final asset ordering that GitHub may display on the release page or return from the Releases API.                                                                                                                                                                                                                 |
+| `files`                    | String  | Newline-delimited globs of paths to assets to upload for release. Overlapping globs upload each matched path once, at its first match. Put a glob metacharacter in brackets to match it literally: `[[]1].zip` matches `[1].zip`. `~/...` expands to the runner home directory. On Windows, both `\` and `/` separators are accepted. GitHub may normalize raw asset filenames that contain special characters; the action restores the asset label when possible, but the final download name remains GitHub-controlled. |
+| `working_directory`        | String  | Base directory to resolve `files` globs against. Use this when release assets live under a subdirectory. If omitted, the action resolves `files` from `${{ github.workspace }}`.                                                                                                                                                                                                                                                          |
+| `overwrite_files`          | Boolean | Indicator of whether files should be overwritten when they already exist. Defaults to true                                                                                                                                                                                                                                                                                                                                                      |
+| `name`                     | String  | Name of the release. defaults to tag name                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `tag_name`                 | String  | Tag for the release. Defaults to the tag that triggered the workflow. Set it for any other trigger, such as a branch push, a schedule or `workflow_dispatch`. The tag does not have to exist: GitHub creates it when the release is published. `refs/tags/<name>` values are normalized to `<name>`.                                                                                                                                                                                                                                                                                                                                                |
+| `fail_on_unmatched_files`  | Boolean | Indicator of whether to fail if any of the `files` globs match nothing                                                                                                                                                                                                                                                                                                                                                                          |
+| `repository`               | String  | Name of a target repository in `<owner>/<repo>` format. Defaults to GITHUB_REPOSITORY env variable                                                                                                                                                                                                                                                                                                                                              |
+| `target_commitish`         | String  | Commitish value that determines where the Git tag is created from. Can be any branch or commit SHA. Defaults to repository default branch. When creating a new tag for an older commit, `github.token` may not have permission to create the ref; use a PAT or another token with sufficient contents permissions if you hit `403 Resource not accessible by integration`.                                                                 |
+| `token`                    | String  | Authorized GitHub token or PAT. Defaults to `${{ github.token }}` when omitted. Pass a PAT here: a `GITHUB_TOKEN` environment variable is ignored unless this input is `""`. A composite action that wraps this one should omit the input or pass `${{ inputs.token \|\| github.token }}`.                                                                                                                                                  |
+| `discussion_category_name` | String  | If specified, a discussion of the specified category is created and linked to the release. The value must be a category that already exists in the repository. For more information, see ["Managing categories for discussions in your repository."](https://docs.github.com/en/discussions/managing-discussions-for-your-community/managing-categories-for-discussions-in-your-repository)                                                     |
+| `generate_release_notes`   | Boolean | Whether to automatically generate the name and body for this release. If name is specified, the specified name will be used; otherwise, a name will be automatically generated. If body is specified, the body will be pre-pended to the automatically generated notes. See the [GitHub docs for this feature](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes) for more information |
+| `previous_tag`             | String  | Optional. When `generate_release_notes` is enabled, use this tag as GitHub's `previous_tag_name` comparison base. If omitted, GitHub chooses the comparison base automatically.                                                                                                                                                                                                               |
+| `append_body`              | Boolean | Append to existing body instead of overwriting it                                                                                                                                                                                                                                                                                                                                                                                               |
+| `make_latest`              | String  | Specifies whether this release should be set as the latest release for the repository. Drafts and prereleases cannot be set as latest. Can be `true`, `false`, or `legacy`. Uses GitHub api defaults if not provided                                                                                                                                                                                                                            |
+
+Boolean inputs accept `true` or `false` in any letter case, with or without
+surrounding spaces. Any other value, such as `yes` or `1`, is treated as `false`
+and logs a warning that names the effect. For example, `draft: 'yes'` publishes the
+release, and `overwrite_files: 'no'` keeps existing assets. **v3.2.0 will fail the
+step instead**, so replace these values now. An omitted or empty input keeps its default.
+
+The combined release body, including generated notes, is limited to 125,000 Unicode
+code points. The action warns and truncates longer text before sending it.
+
+💡 When providing a `body` and `body_path` at the same time, `body_path` will be
+attempted first, then falling back on `body` if the path can not be read from.
+
+💡 When the release info keys (such as `name`, `body`, `prerelease`, etc.) are not
+explicitly set and there is already an existing release for the tag, the release
+will retain its original info. Uploading assets to an existing release does not
+require a release metadata update when its requested values are unchanged.
+Other edits also leave `target_commitish` out of the update unless it changes.
+If a requested metadata change is denied, the action fails before uploading.
+
+Parallel uploads keep at most eight asset files open. Small files (up to
+16 KiB) can be read and closed before transmission, allowing more requests
+to overlap when the runner has enough resources. Larger files stream in
+bounded chunks. `preserve_order: true` uploads one file at a time in the
+original order regardless of size.
+
+**Performance on reruns:** replacing an existing asset requires a delete
+followed by an upload. The action allows fewer simultaneous replacements
+than new uploads, so replacing many small files can take longer than in
+v3.0.6, especially on high-latency connections. This also affects batches
+that mix replacements and new files. The default still replaces identical
+files. Set `overwrite_files: false` only when you intend to keep **all**
+existing matches, even if their contents differ.
+
+Give each file a distinct release name, even with `preserve_order: true`.
+Overlapping patterns selecting the same path are fine. GitHub renames uploads:
+accents are dropped, every other run of characters outside `A-Z a-z 0-9 - _ + @`
+becomes one dot, and names are compared without regard to case. Different paths
+that would share a stored name, such as `app~1.zip` and `app.1.zip`, or two names
+written entirely in Chinese with the same extension, fail before the release is
+created or edited. Servers that keep filenames, such as Gitea, compare exact names.
+
+A rerun finds the renamed asset by its stored name and replaces it, or keeps it with
+`overwrite_files: false`. If its label shows that the name belongs to a different
+file, the step fails instead of replacing or skipping it. An exact asset filename takes precedence over
+unrelated display labels. A label alone is not permission to delete. Resolve
+ambiguous names manually; an upload conflict never authorizes deleting another asset.
+
+The action opens a replacement file before deleting the original. At most
+eight replacements can be unresolved in one invocation. On a terminal upload
+or delete failure it stops admitting deletions and lets started work finish,
+including uploads whose originals have already been deleted. A failed upload
+can leave the name missing. This is **not** a limit of eight files lost across
+a run or repeated interruptions; successful replacement also removes the old ID.
+
+Before rerunning, inspect the reported original IDs and current release inventory.
+Check contents by asset ID, not just a cached download URL. The provider may have
+accepted a write without returning a response. Rerunning with the intended files
+can restore missing names, not previous versions or IDs.
+A failed upload is not treated as successful just because an asset with the
+same name is visible. Label restoration is best effort and only updates the
+asset ID returned by the upload. A failed label update does not fail the step.
+If GitHub rate limits it, the action starts no further replacements, and fails
+only if some were still waiting.
+When the provider supplies a SHA-256 digest, the action compares it with the
+bytes streamed to that upload. A mismatch fails the step without another write.
+Before publishing a draft the action checks upload receipts against the release
+inventory, including any available SHA-256 digests. A mismatch, inconsistent
+identity, or missing upload blocks publication. This cannot undo writes to an
+already published release or prevent changes after verification.
+If the publish request ends without a clear answer, the action reads that release
+by ID. It continues if the release is published, and repeats the request once if it
+is still the same draft. Otherwise it fails and names the release to inspect.
+Providers without SHA-256 digests retain normal upload behavior; a successful
+response is not independent proof of the stored bytes.
+
+💡 Draft status is handled separately during finalization. If the action reuses an
+existing draft release, set `draft: true` to keep it draft; if `draft` is omitted,
+the action will publish that draft after uploading assets.
+
+💡 A draft without a tag (`draft: true` on a branch push without `tag_name`) has nothing
+that identifies it. The action updates an existing draft without a tag, even if another
+workflow created it, and warns when the names differ. Set `tag_name` to keep drafts separate.
+From v3.2.0 it will reuse such a draft only if its name matches.
+
+💡 GitHub immutable releases lock assets after publication. When the provider
+reports `immutable: true`, the action refuses asset additions and replacements
+before sending mutations. Metadata-only edits and skipping existing files
+with `overwrite_files: false` remain supported. Standard releases in this
+action already upload assets before publishing, but prereleases stay published by
+default so `release.prereleased` workflows keep firing. On an immutable-release
+repository, use `draft: true` for prereleases that upload assets, then publish that
+draft later and subscribe downstream workflows to `release.published`.
+
+💡 `files` is glob-based. To match a filename that contains `[`, `*` or `?`, put that
+character in brackets: `[[]1].zip` matches `[1].zip`. A backslash also escapes on Linux
+and macOS, but on Windows it is a path separator.
+
+💡 GitHub may normalize or rewrite uploaded asset filenames that contain special or
+non-ASCII characters. This action uploads the requested file, but it cannot force the
+final asset name that GitHub stores or returns from the Releases API. In particular,
+4-byte Unicode characters such as emoji cannot currently be restored via asset labels.
+
+#### outputs
+
+The following outputs can be accessed via `${{ steps.<step-id>.outputs }}` from this action
+
+| Name         | Type   | Description                                                                                                                                                                               |
+| ------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `url`        | String | Github.com URL for the release                                                                                                                                                            |
+| `id`         | String | Release ID                                                                                                                                                                                |
+| `created`    | String | `true` if this step created the final release, including a new draft or prerelease. `false` if it reused a release, even when publishing an existing draft. |
+| `tag_name`   | String | Tag name returned by the API for the final release. |
+| `upload_url` | String | URL for uploading assets to the release                                                                                                                                                   |
+| `body`       | String | Final release body returned by the API, or an empty string if the body is null or absent. |
+| `assets`     | String | JSON array containing information about each updated (newly uploaded or overwritten) asset, in the format given [here](https://docs.github.com/en/rest/releases/assets#get-a-release-asset) (minus the `uploader` field) |
+
+If an uploaded ID is missing from the inventory, the action refreshes once
+and fails if it is still absent. After publishing, `assets` uses the published
+response or a fresh listing, never the draft's temporary download URL.
+A current asset ID does not invalidate caches of a previously used public URL.
+
+To run a later step only when the `release` step created a release, use
+`if: steps.release.outputs.created == 'true'`. This checks creation, not publication.
+When the response to creation is lost and the action recovers a matching
+release, `created` is `false` because ownership could not be confirmed.
+
+As an example, you can use `${{ fromJSON(steps.<step-id>.outputs.assets)[0].browser_download_url }}` to get the download URL of the first asset.
+
+`body` includes generated, appended, or existing notes as returned by the release API.
+It reflects any truncation before publication, so it may differ from the original input.
+
+Treat release notes as untrusted text. Pass them through `env` and quote the variable
+rather than inserting an expression directly into a shell script:
+
+```yaml
+# After a release step with id: release that declares the body output:
+- name: Save release notes
+  shell: bash
+  env:
+    RELEASE_BODY: ${{ steps.release.outputs.body }}
+  run: printf '%s' "$RELEASE_BODY" > release-notes.md
+```
+
+Large bodies can exceed the runner's environment variable limits. Promoting
+`assets` and `body` to job outputs counts their **combined** size toward GitHub's
+1 MB per job and 50 MB per workflow run limits, estimated using UTF-16.
+For large releases, pass just `id` and fetch the body directly into a file.
+
+#### environment variables
+
+Use inputs instead of environment variables. A PAT in `env: GITHUB_TOKEN` has had no
+effect since v2.5.3, because `token` defaults to `github.token`.
+
+| Name                | Description                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `GITHUB_TOKEN`      | Used only when the `token` input is an empty string                                         |
+| `GITHUB_REPOSITORY` | Set by the runner to the current repository. Use the `repository` input for another one      |
+
+> **⚠️ Note:** This action was previously implemented as a Docker container, limiting its use to GitHub Actions Linux virtual environments only. With recent releases, we now support cross platform usage. You'll need to remove the `docker://` prefix in these versions
+
+### Permissions
+
+This Action requires the following permissions on the GitHub integration token:
+
+```yaml
+permissions:
+  contents: write
+```
+
+When used with `discussion_category_name`, additional permission is needed:
+
+```yaml
+permissions:
+  contents: write
+  discussions: write
+```
+
+[GitHub token permissions](https://docs.github.com/en/actions/security-guides/automatic-token-authentication#permissions-for-the-github_token) can be set for an individual job, workflow, or for Actions as a whole.
+
+Note that if you intend to run workflows on the release event (`on: { release: { types: [published] } }`), you need to use
+a personal access token for this action, as the [default `secrets.GITHUB_TOKEN` does not trigger another workflow](https://github.com/actions/create-release/issues/71).
+
+Doug Tangren (softprops) 2019
 
 ## Privacy
 

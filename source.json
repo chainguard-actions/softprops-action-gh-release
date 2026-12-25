@@ -1,6 +1,16 @@
 {
   "owner": "softprops",
   "repo": "action-gh-release",
-  "version": "",
-  "url": "https://github.com/softprops/action-gh-release"
+  "version": "v3.1.1",
+  "commit_sha": "4b16ca36ffa01f3b44351ceb81325d21f48602d5",
+  "url": "https://github.com/softprops/action-gh-release",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/softprops/action-gh-release/v3.1.1/sha256-dc46f1a58a66c9860f8e11b1ffba30e86a92de692511a823662c154cbbd3ebe9.tar.gz",
+    "sha256": "dc46f1a58a66c9860f8e11b1ffba30e86a92de692511a823662c154cbbd3ebe9",
+    "size_bytes": 216701
+  }
 }
